@@ -1,0 +1,9 @@
+button{
+  background-color: transparent;
+  border: none;                  
+  padding: 0;                    
+  cursor: pointer;
+  flex: 1;
+  margin-left: 9px;
+  margin-right: 10px;
+}
