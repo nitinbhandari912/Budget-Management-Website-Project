@@ -7,3 +7,6 @@ button{
   margin-left: 9px;
   margin-right: 10px;
 }
+button.open{
+  background-color: gray;
+}
