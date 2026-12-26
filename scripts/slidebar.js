@@ -32,6 +32,7 @@ dashboardBtn.addEventListener("click", () => {
   } else {
     slidebar.classList.add("open");
     setActiveButton(dashboardBtn);
+    loadPage(dashboardBtn.dataset.file);
   }
 });
 transactionsBtn.addEventListener("click", () => {
@@ -47,5 +48,7 @@ navButtons
   .forEach((btn) => {
     btn.addEventListener("click", () => {
       setActiveButton(btn);
+      loadPage(btn.dataset.file);
     });
   });
+loadPage(dashboardBtn.dataset.file);
