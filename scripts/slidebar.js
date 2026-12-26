@@ -2,7 +2,6 @@ const slidebar = document.getElementById("slidebar");
 const dashboardBtn = document.getElementById("toggle-btn");
 const transactionsItem = document.getElementById("transactions-item");
 const transactionsBtn = document.getElementById("transactions-btn");
-
 const navButtons = [
   dashboardBtn,
   document.getElementById("account-toggle-btn"),
@@ -13,7 +12,6 @@ const navButtons = [
   document.getElementById("budget-toggle-btn"),
   document.getElementById("investments-toggle-btn"),
 ];
-
 function setActiveButton(selectedBtn) {
   navButtons.forEach((btn) => {
     if (btn) {
