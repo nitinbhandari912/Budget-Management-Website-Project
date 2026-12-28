@@ -33,3 +33,94 @@
   font-weight: 400;
   font-style: normal;
 }
+.top-section{
+  display: flex;
+  height: 100px;
+  flex-direction: column;
+  margin-top: 4px;
+}
+.greeting-section{
+  flex: 1;
+  background-color: whitesmoke;
+}
+.good-morning-text{
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: larger;
+  margin: 10px;
+  font-weight: 500;
+}
+.dashboard-overview{
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+.overview{
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-weight: 500;
+  font-size: 26px;
+  margin: 10px;
+  flex: 1;
+}
+.expense-button{
+  flex: 1; 
+  position: relative; 
+}
+.add-expense-button{
+  position: absolute;
+  right: 10px;
+  top: 16px;
+  padding: 3px 7px;
+  border-style: none;
+  border-radius: 6px;
+  color: white;
+  font-weight: 500;
+  background-color: rgba(6, 87, 6, 0.514);
+  font-size: 15px;
+  transition: 0.5s;
+}
+.add-expense-button:hover{
+  cursor: pointer;
+  padding: 5px 9px;
+  background-color: white;
+  color: black;
+  border-style: solid;
+  border-width: 2px;
+}
+.dashboard-section{
+  margin: 10px;
+  border-style: none;
+  border-radius: 10px;
+}
+.calculation-bar{
+  display: flex;
+}
+.balance-section , .income-section , .expenses-section , .savings-section{
+  flex: 1;
+  justify-content: space-between;
+  border-style: none;
+  height: 84px;
+  border-radius: 15px;
+  margin: 10px;
+  background-color: whitesmoke;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+}
+.total-balance-txt , .monthly-income-txt , .monthly-expenses-txt , .savings-rate-txt{
+  font-size: 13px;
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+.total-balance , .monthly-income , .monthly-expenses , .savings-rate{
+  font-size: 26px;
+  font-weight: 300;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.monthly-expenses , .savings-rate{
+  color: rgb(93, 18, 163);
+  font-weight: 500;
+}
+.monthly-income{
+  color: green;
+  font-weight: 520;
+  font-family:Arial, Helvetica, sans-serif;
+}

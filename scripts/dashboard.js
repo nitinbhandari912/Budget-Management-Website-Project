@@ -56,3 +56,18 @@ function initDatePicker() {
   });
 }
 document.addEventListener("DOMContentLoaded", initDatePicker);
+let count = 0;
+const customClass = ["style-1", "style-2", "style-3", "style-4", "style-5", "style-6"];
+document.addEventListener("click", (e) => {
+  const addExpenses = e.target.closest("#add-budget-button");
+  if (!addExpenses) return;
+  const container = document.getElementById("budget-fillers");
+  if (!container) return;
+  count++;
+  const newDiv = document.createElement("div");
+  newDiv.textContent = `Item #${count}`;
+  newDiv.id = `Item-${count}`;
+  const assignedClass = customClass[(count - 1) % customClass.length];
+  newDiv.classList.add("box", assignedClass);
+  container.appendChild(newDiv);
+});
