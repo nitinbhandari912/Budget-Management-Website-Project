@@ -53,21 +53,64 @@ function initDatePicker() {
   }
   picker.addEventListener("change", () => {
     console.log("Selected date:", picker.value);
-  });
+  }); 
 }
-document.addEventListener("DOMContentLoaded", initDatePicker);
-let count = 0;
+const STORAGE_KEY = "budgetItems";
 const customClass = ["style-1", "style-2", "style-3", "style-4", "style-5", "style-6"];
+let items = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+let count = items.length;
+function renderItem(item) {
+  const container = document.getElementById("budget-fillers");
+  if (!container) return;
+  const newDiv = document.createElement("div");
+  newDiv.textContent = item.text;
+  newDiv.id = item.id;
+  newDiv.classList.add("box", item.className);
+  container.appendChild(newDiv);
+}
+function renderAllItems() {
+  const container = document.getElementById("budget-fillers");
+  if (!container) return;
+  container.innerHTML = "";
+  items.forEach(renderItem);
+  container.dataset.loaded = "true"; 
+}
+function saveItems() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+}
+function initApp() {
+  try {
+    if (typeof initDatePicker === "function") {
+      initDatePicker();
+    }
+  } catch (err) {
+    console.error("initDatePicker error:", err);
+  }
+  renderAllItems();
+  const observer = new MutationObserver(() => {
+    const container = document.getElementById("budget-fillers");
+    if (container && !container.dataset.loaded) {
+      renderAllItems();
+    }
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
+}
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initApp);
+} else {
+  initApp();
+}
 document.addEventListener("click", (e) => {
   const addExpenses = e.target.closest("#add-budget-button");
   if (!addExpenses) return;
-  const container = document.getElementById("budget-fillers");
-  if (!container) return;
   count++;
-  const newDiv = document.createElement("div");
-  newDiv.textContent = `Item #${count}`;
-  newDiv.id = `Item-${count}`;
   const assignedClass = customClass[(count - 1) % customClass.length];
-  newDiv.classList.add("box", assignedClass);
-  container.appendChild(newDiv);
+  const newItem = {
+    id: `Item-${count}`,
+    text: `Item #${count}`,
+    className: assignedClass
+  };
+  items.push(newItem);
+  saveItems();
+  renderItem(newItem);
 });
